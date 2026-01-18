@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#a5d8ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Tourism Marketing Quiz: From Zero to Hero (Ultimate Edition)</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700;800;900&family=SF+Pro+Text:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            --bg-primary: rgba(255, 255, 255, 0.45); /* Tăng độ đậm nền để dễ nhìn hơn */
+            --bg-secondary: rgba(165, 216, 255, 0.25);
+            --bg-panel: rgba(255, 255, 255, 0.65);
+            --bg-overlay: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(165,216,255,0.3) 100%);
+            
+            --color-primary: #007aff;
+            --color-primary-dim: rgba(0, 122, 255, 0.15);
+            --color-primary-dark: #0056b3;
+            --color-accent: #ff9500;
+            --color-accent-dim: rgba(255, 149, 0, 0.2);
+            --color-success: #34c759;
+            --color-warning: #ffcc00;
+            --color-danger: #ff3b30;
+            --color-text-main: #1c1c1e;
+            --color-text-sub: #8e8e93;
+            --color-neutral: #f2f2f7;
+            
+            --blur-strong: blur(25px);
+            --blur-medium: blur(15px);
+            --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.12);
+            --shadow-glow: 0 0 25px rgba(0, 122, 255, 0.25);
+            --border-glass: 1px solid rgba(255, 255, 255, 0.6);
+            --border-subtle: 1px solid rgba(0, 0, 0, 0.05);
+            
+            --ease-ios-in: cubic-bezier(0.36, 0, 0.66, -0.56);
+            --ease-ios-out: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-ios-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+            --ease-smooth: cubic-bezier(0.4, 0.0, 0.2, 1);
+            
+            --font-system: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        /* --- RESET & BASE --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            /* Ngăn chọn văn bản nhưng cho phép tương tác */
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            /* Quan trọng: Ngăn chặn zoom khi double tap */
+            touch-action: manipulation; 
+        }
+        
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden; /* Ngăn cuộn trang */
+            -webkit-text-size-adjust: 100%;
+            position: fixed; /* Fix lỗi cuộn trên iOS */
+        }
+        
+        body {
+            background-color: var(--color-neutral);
+            font-family: var(--font-system);
+            color: var(--color-text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=2574&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0; left: 0; right: 0;
+            background: var(--bg-overlay);
+            backdrop-filter: var(--blur-medium);
+            -webkit-backdrop-filter: var(--blur-medium);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- BACKGROUND ANIMATION --- */
+        .aurora-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            -webkit-filter: blur(80px);
+            opacity: 0.4;
+            animation: aurora-move 20s infinite alternate ease-in-out;
+            -webkit-animation: aurora-move 20s infinite alternate ease-in-out;
+            z-index: -1;
+        }
+        .b1 { width: 300px; height: 300px; top: -10%; left: -10%; background: var(--color-primary); animation-duration: 25s; }
+        .b2 { width: 250px; height: 250px; bottom: 10%; right: -5%; background: var(--color-accent); animation-duration: 18s; }
+        .b3 { width: 200px; height: 200px; top: 40%; left: 40%; background: var(--color-success); animation-duration: 30s; }
+
+        @keyframes aurora-move {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, -40px) scale(1.1); }
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .app-container {
+            width: 100%;
+            max-width: 440px; /* Tăng chiều rộng một chút */
+            height: 100%;
+            max-height: 100%; /* Full màn hình trên mobile */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-primary);
+            backdrop-filter: var(--blur-strong);
+            -webkit-backdrop-filter: var(--blur-strong);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            z-index: 10;
+            transition: all 0.4s var(--ease-ios-in-out);
+        }
+        
+        @media (min-width: 768px) {
+            .app-container {
+                height: 90vh;
+                max-height: 932px;
+                border-radius: 44px;
+                border: var(--border-glass);
+            }
+        }
+
+        /* --- SCREENS --- */
+        .screen {
+            flex: 1;
+            display: none; /* Mặc định ẩn */
+            flex-direction: column;
+            padding: 24px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.4s var(--ease-ios-out), transform 0.4s var(--ease-ios-out);
+            -webkit-overflow-scrolling: touch; /* Cuộn mượt trên iOS */
+        }
+        .screen.active {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1.title-main {
+            font-family: var(--font-display);
+            font-size: 2.4rem;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .subtitle {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-text-sub);
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* --- INTERACTIVE ELEMENTS (Buttons & Inputs) --- */
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border-radius: 18px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer; /* Hiển thị con trỏ tay */
+            position: relative;
+            overflow: hidden; /* Cho hiệu ứng ripple */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: white;
+            background: var(--color-primary);
+            box-shadow: 0 4px 15px rgba(0, 122, 255, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            touch-action: manipulation; /* Tối ưu cảm ứng */
+            user-select: none;
+        }
+        .btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 2px 8px rgba(0, 122, 255, 0.2);
+        }
+        
+        /* Hiệu ứng RIPPLE khi bấm */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-anim 0.6s linear;
+            background-color: rgba(255, 255, 255, 0.4);
+            pointer-events: none;
+        }
+        @keyframes ripple-anim {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        .input-glass {
+            width: 100%;
+            padding: 18px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid transparent;
+            color: var(--color-text-main);
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            /* QUAN TRỌNG: Cho phép chọn text trong input */
+            user-select: text !important;
+            -webkit-user-select: text !important;
+            pointer-events: auto !important;
+        }
+        .input-glass:focus {
+            outline: none;
+            background: #fff;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 4px var(--color-primary-dim);
+        }
+
+        /* --- AVATAR GRID --- */
+        .avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        .av-item {
+            aspect-ratio: 1/1;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .av-item:hover { transform: translateY(-3px); }
+        .av-item.selected {
+            background: #fff;
+            border-color: var(--color-primary);
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 122, 255, 0.25);
+            z-index: 2;
+        }
+
+        /* --- GAME HUD --- */
+        .game-hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 20px;
+        }
+        .timer-orb {
+            width: 70px; height: 70px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%) translateY(-35px);
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-size: 1.5rem;
+            font-weight: 800;
+            z-index: 5;
+        }
+        .timer-svg {
+            position: absolute; width: 100%; height: 100%;
+            transform: rotate(-90deg);
+        }
+        .timer-path {
+            fill: none; stroke: var(--color-primary); stroke-width: 5;
+            stroke-dasharray: 170; stroke-dashoffset: 0;
+            transition: stroke-dashoffset 1s linear, stroke 0.3s;
+            stroke-linecap: round;
+        }
+
+        /* --- QUESTION CARD --- */
+        .q-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .q-meta {
+            font-size: 0.85rem; font-weight: 700; color: var(--color-primary);
+            text-transform: uppercase; margin-bottom: 15px; letter-spacing: 1px;
+        }
+        .q-text {
+            font-size: 1.25rem; font-weight: 600; line-height: 1.5;
+            color: #000;
+        }
+
+        /* --- OPTIONS GRID --- */
+        .opt-grid {
+            display: flex; flex-direction: column; gap: 12px;
+            flex: 1; overflow-y: auto; padding-bottom: 10px;
+        }
+        .opt-btn {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 18px;
+            text-align: left;
+            font-size: 1.05rem;
+            color: var(--color-text-main);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+            /* Quan trọng: Cho phép click */
+            pointer-events: auto;
+            cursor: pointer;
+        }
+        .opt-btn:active { background: #f0f0f5; transform: scale(0.98); }
+        .opt-btn.correct { background: var(--color-success) !important; color: white; border-color: transparent; font-weight: 700; }
+        .opt-btn.wrong { background: var(--color-danger) !important; color: white; border-color: transparent; }
+        .opt-btn.disabled { pointer-events: none; opacity: 0.7; }
+        .opt-btn.hidden { display: none; }
+
+        /* --- LIFELINES --- */
+        .lifelines {
+            display: flex; gap: 15px; margin-top: auto; padding-top: 15px;
+        }
+        .life-item {
+            flex: 1; height: 55px;
+            border-radius: 16px; background: white;
+            border: none; font-size: 1.4rem; color: var(--color-text-sub);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all 0.2s; cursor: pointer;
+        }
+        .life-item:active:not(:disabled) { transform: translateY(2px); }
+        .life-item:disabled { opacity: 0.4; filter: grayscale(1); cursor: not-allowed; }
+
+        /* --- OVERLAYS & TOAST --- */
+        .overlay {
+            position: absolute; inset: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 100;
+            display: none; /* Sử dụng display none để tránh chặn click */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .overlay.active {
+            display: flex;
+            opacity: 1;
+            /* Khi active mới cho phép tương tác */
+            pointer-events: auto; 
+        }
+
+        .toast {
+            position: fixed; top: 40px; left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 9999;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex; align-items: center; gap: 10px;
+            white-space: nowrap;
+            pointer-events: none; /* Toast không chặn click bên dưới */
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast.success { border-left: 4px solid var(--color-success); }
+        .toast.error { border-left: 4px solid var(--color-danger); }
+        .toast.warning { border-left: 4px solid var(--color-warning); }
+
+        /* --- RISK MODE --- */
+        body.mode-risk .app-container { border: 2px solid var(--color-warning); box-shadow: 0 0 30px rgba(255, 204, 0, 0.3); }
+        #risk-trigger {
+            max-height: 0; overflow: hidden; opacity: 0;
+            transition: all 0.5s;
+        }
+        #risk-trigger.show { max-height: 120px; opacity: 1; margin-bottom: 15px; }
+
+        /* --- COUNTDOWN --- */
+        #countdown-text {
+            font-size: 8rem; font-weight: 900;
+            background: linear-gradient(to bottom, var(--color-primary), #00c6ff);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: pulse-count 1s infinite;
+        }
+        @keyframes pulse-count { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bgm" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-chill-medium-version-113426.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="aurora-blob b1"></div>
+    <div class="aurora-blob b2"></div>
+    <div class="aurora-blob b3"></div>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-info-circle" id="toast-icon"></i> 
+        <span id="toast-msg">Thông báo hệ thống</span>
+    </div>
+
+    <div class="app-container" id="app-container">
+
+        <div id="sc-login" class="screen active">
+            <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; width: 100%;">
+                <div style="width:110px; height:110px; background: white; border-radius:28px; display:flex; align-items:center; justify-content:center; font-size:3.5rem; margin-bottom:25px; box-shadow: var(--shadow-glow); transform: rotate(-8deg);">
+                    🏔️
+                </div>
+                
+                <h1 class="title-main">Tourism<br>Marketing Quiz</h1>
+                <div class="subtitle">From Zero to Hero</div>
+                
+                <div style="width:100%; padding: 0 10px;">
+                    <p style="text-align:center; color:var(--color-text-sub); font-size:0.9rem; margin-bottom:15px; font-weight:500;">Chọn nhân vật đại diện của bạn</p>
+                    
+                    <div class="avatar-grid" id="avatar-grid">
+                        <div class="av-item selected" data-icon="🦅">🦅</div>
+                        <div class="av-item" data-icon="🦊">🦊</div>
+                        <div class="av-item" data-icon="🐻">🐻</div>
+                        <div class="av-item" data-icon="🐯">🐯</div>
+                        <div class="av-item" data-icon="🎒">🎒</div>
+                        <div class="av-item" data-icon="📸">📸</div>
+                        <div class="av-item" data-icon="🎸">🎸</div>
+                        <div class="av-item" data-icon="🚀">🚀</div>
+                    </div>
+                    
+                    <input type="text" id="username" class="input-glass" placeholder="Nhập tên Phượt Thủ..." maxlength="12" autocomplete="off" spellcheck="false">
+                    
+                    <button class="btn" id="btn-start">
+                        Bắt Đầu Chinh Phục <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div style="text-align:center; margin-top:20px; padding-bottom: 10px;">
+                <button style="background:none; border:none; color:var(--color-text-sub); font-size:0.85rem; font-weight:600; cursor:pointer; padding: 10px;" id="btn-admin">
+                    <i class="fas fa-shield-alt"></i> Khu Vực Quản Trị
+                </button>
+            </div>
+        </div>
+
+        <div id="sc-game" class="screen">
+            <div class="game-hud">
+                <div class="hud-group">
+                    <span style="font-size:0.7rem; color:var(--color-text-sub); text-transform:uppercase; font-weight:700;">Điểm Số</span>
+                    <span id="score-val" style="font-size:1.5rem; font-weight:800; color:var(--color-primary); font-family:var(--font-display);">0</span>
+                </div>
+                
+                <div class="hud-group" style="text-align:right;">
+                    <span style="font-size:0.7rem; color:var(--color-text-sub); text-transform:uppercase; font-weight:700;">Combo <i class="fas fa-fire" style="color:var(--color-accent);"></i></span>
+                    <span id="streak-val" style="font-size:1.5rem; font-weight:800; color:var(--color-accent); font-family:var(--font-display);">0</span>
+                </div>
+            </div>
+
+            <div class="timer-orb" id="timer-orb">
+                <svg class="timer-svg" viewBox="0 0 60 60">
+                    <circle class="timer-path" id="timer-path" cx="30" cy="30" r="27"></circle>
+                </svg>
+                <span id="timer-text">20</span>
+            </div>
+
+            <div id="risk-trigger">
+                <button class="btn" style="background:var(--color-warning); color:black; box-shadow: 0 4px 15px rgba(255, 204, 0, 0.4);" id="btn-risk">
+                    <div style="display:flex; flex-direction:column; line-height:1.2;">
+                        <span style="font-size:0.75rem; font-weight:700; opacity:0.8;">CƠ HỘI MẠO HIỂM</span>
+                        <span style="font-size:1.1rem; font-weight:900;">NHÂN ĐÔI ĐIỂM <i class="fas fa-bolt"></i></span>
+                    </div>
+                </button>
+                <p style="font-size:0.7rem; text-align:center; color:var(--color-danger); margin-top:6px; font-weight:600;">
+                    <i class="fas fa-exclamation-triangle"></i> Cảnh báo: Sai sẽ bị trừ điểm!
+                </p>
+            </div>
+
+            <div class="q-card" id="q-card">
+                <div class="q-meta">
+                    Câu hỏi <span id="q-curr">1</span>/<span id="q-total">20</span>
+                </div>
+                <div class="q-text" id="q-text">
+                    Đang tải dữ liệu...
+                </div>
+            </div>
+
+            <div class="opt-grid" id="options-area">
+                </div>
+
+            <div class="lifelines">
+                <button class="life-item" id="life-5050" title="50:50"><i class="fas fa-adjust"></i></button>
+                <button class="life-item" id="life-freeze" title="Đóng băng"><i class="fas fa-snowflake"></i></button>
+                <button class="life-item" id="life-skip" title="Bỏ qua"><i class="fas fa-forward"></i></button>
+            </div>
+        </div>
+
+        <div id="sc-result" class="screen">
+            <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+                <div style="font-size:5rem; margin-bottom:15px; animation: bounce 2s infinite;">🏆</div>
+                <h1 class="title-main">Hoàn Thành!</h1>
+                
+                <div style="width:100%; background:white; border-radius:24px; padding:30px; box-shadow:var(--shadow-soft); position:relative; overflow:hidden;">
+                    <div style="font-size:0.9rem; text-transform:uppercase; color:var(--color-text-sub); font-weight:700; margin-bottom:10px;">Tổng điểm đạt được</div>
+                    <div id="final-score" style="font-size:4rem; font-weight:900; background:linear-gradient(to right, var(--color-primary), var(--color-accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-family:var(--font-display);">0</div>
+                    
+                    <div style="display:flex; margin-top:25px; border-top:1px solid var(--color-neutral); padding-top:20px;">
+                        <div style="flex:1;">
+                            <div style="color:var(--color-success); font-weight:700;">Đúng</div>
+                            <div id="stat-correct" style="font-size:1.5rem; font-weight:800;">0</div>
+                        </div>
+                        <div style="flex:1; border-left:1px solid var(--color-neutral);">
+                            <div style="color:var(--color-danger); font-weight:700;">Sai</div>
+                            <div id="stat-wrong" style="font-size:1.5rem; font-weight:800;">0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="width:100%; margin-top:30px; display:flex; flex-direction:column; gap:15px;">
+                    <button class="btn" id="btn-replay">
+                        <i class="fas fa-redo"></i> Chơi Lại Từ Đầu
+                    </button>
+                    <button class="btn" style="background:white; color:var(--color-text-main);" id="btn-view-lb">
+                        <i class="fas fa-list-ol"></i> Xem Bảng Xếp Hạng
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="sc-admin" class="screen">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h2 style="font-family:var(--font-display); font-size:1.8rem; font-weight:800;">Bảng Xếp Hạng</h2>
+                <button class="btn" style="width:40px; height:40px; padding:0; border-radius:50%;" id="btn-close-admin">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div style="flex:1; overflow-y:auto; background:white; border-radius:20px; padding:10px; box-shadow:var(--shadow-soft);" id="lb-container">
+                <table style="width:100%; border-collapse:collapse;" id="lb-table">
+                    </table>
+            </div>
+
+            <div id="admin-controls" style="margin-top:20px; display:none;">
+                <p style="font-weight:700; margin-bottom:10px;">Admin Panel</p>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                    <button class="btn" style="background:var(--color-success); font-size:0.9rem;" id="adm-start">Start Game</button>
+                    <button class="btn" style="background:var(--color-warning); color:black; font-size:0.9rem;" id="adm-pause">Pause</button>
+                    <button class="btn" style="background:var(--color-danger); font-size:0.9rem;" id="adm-reset">Reset All</button>
+                    <button class="btn" style="background:var(--color-text-sub); font-size:0.9rem;" id="adm-msg">Message</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="countdown-overlay" class="overlay">
+            <div id="countdown-text">5</div>
+            <p style="margin-top:20px; font-weight:600; color:var(--color-text-sub);">Hãy sẵn sàng...</p>
+        </div>
+
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+        import { getDatabase, ref, set, update, onValue, remove, get } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-database.js";
+
+        // --- FIREBASE CONFIGURATION ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyCTpBUPDEWnPkm1OP1UQzAAlncsOCXh-5GE",
+            authDomain: "minigame-338cf.firebaseapp.com",
+            databaseURL: "https://minigame-338cf-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "minigame-338cf",
+            storageBucket: "minigame-338cf.firebasestorage.app",
+            messagingSenderId: "395095563312",
+            appId: "1:395095563312:web:e9a198fec0a7e3285ae1f5",
+            measurementId: "G-Q9D3RT4D75"
+        };
+
+        // --- INITIALIZE SYSTEM ---
+        let app, db;
+        try {
+            app = initializeApp(firebaseConfig);
+            db = getDatabase(app);
+            console.log("🔥 Firebase initialized successfully.");
+        } catch (e) {
+            console.error("Firebase Error:", e);
+            alert("Lỗi kết nối Server. Vui lòng tải lại trang.");
+        }
+
+        // --- QUESTION DATABASE ---
+        const questions = [
+            { q: 'Theo chiến lược "From Zero to Hero", đâu là định nghĩa chính xác nhất về Tourism Marketing?', o: ['Bán vé và phòng khách sạn.', 'Thiết kế logo và chạy ads.', 'Dự đoán nhu cầu & tạo giá trị độc đáo.', 'Giảm giá để cạnh tranh.'], a: 2 },
+            { q: 'Trong bài thuyết trình, USP là viết tắt của từ gì?', o: ['Universal Service Protocol', 'Unique Selling Proposition', 'Ultimate Sales Plan', 'User Satisfaction Priority'], a: 1 },
+            { q: 'Tỷ lệ ngân sách 70% trong mô hình 70-20-10 dành cho kênh nào?', o: ['PR & Events', 'Traditional Ads (TV)', 'Digital Marketing', 'Sales Promotion'], a: 2 },
+            { q: 'Khách hàng mục tiêu (Target Audience) chính của chiến dịch là ai?', o: ['Người cao tuổi', 'Doanh nhân', 'Gen Z và Millennials (20-35)', 'Khách hạng sang'], a: 2 },
+            { q: 'Sự khác biệt giữa Advertising và PR được ví von như thế nào?', o: ['Quảng cáo: Tôi tốt. PR: Họ nói tôi tốt.', 'Quảng cáo rẻ hơn PR.', 'PR dành cho giới trẻ.', 'Quảng cáo uy tín hơn.'], a: 0 },
+            { q: 'Đâu KHÔNG phải là một trong 3 "Digital Triggers" để tạo FOMO?', o: ['Nội dung Viral', 'Sự khan hiếm (Urgency)', 'Cam kết giá rẻ', 'Niềm tin xã hội (Trust)'], a: 2 },
+            { q: 'UGC trong Marketing du lịch là gì?', o: ['Universal Global Content', 'User Generated Content', 'Unique Graphic Concept', 'Urban Growth Center'], a: 1 },
+            { q: 'Tại sao Social Proof (Review) mạnh hơn quảng cáo truyền thống?', o: ['Nó tạo dựng niềm tin thực tế.', 'Nó rẻ tiền hơn.', 'Nó tiếp cận ít người hơn.', 'Nó dễ kiểm soát hơn.'], a: 0 },
+            { q: 'Yếu tố biến điểm đến "Vô hình" thành "Biểu tượng"?', o: ['Vẻ đẹp thiên nhiên.', 'Chiến lược Thương hiệu (Branding).', 'Giá rẻ.', 'Vị trí địa lý.'], a: 1 },
+            { q: 'FOMO nghĩa là gì?', o: ['Fear Of Moving On', 'Fear Of Missing Out', 'Feeling Of My Own', 'Future Of Marketing'], a: 1 },
+            { q: 'Thương hiệu (Branding) được ví như điều gì?', o: ['Logo màu sắc.', 'Tính cách con người (Personality).', 'Bảng giá.', 'Cơ sở hạ tầng.'], a: 1 },
+            { q: 'Font chữ nào dùng cho Headline để tạo cảm giác phiêu lưu?', o: ['Times New Roman', 'Comic Sans', 'Display Font (Playfair)', 'Arial'], a: 2 },
+            { q: 'Yếu tố nào KHÔNG nằm trong 4 trụ cột USP của nhóm?', o: ['Thiên nhiên nguyên bản', 'Văn hóa bản địa', 'Giá rẻ nhất thị trường', 'Sự hiếu khách'], a: 2 },
+            { q: 'Mục đích cuối cùng (Final Goal) của chiến dịch là bán gì?', o: ['Vé tham quan.', 'Đồ ăn.', 'Trải nghiệm không thể quên.', 'Quà lưu niệm.'], a: 2 },
+            { q: 'Vai trò của "Sự khan hiếm" (Scarcity) là gì?', o: ['Chứng tỏ điểm đến vắng khách.', 'Thúc đẩy đặt chỗ ngay.', 'Giảm giá thành.', 'Tăng nhận diện.'], a: 1 }
+        ];
+
+        // --- AUDIO & HAPTIC SYSTEM ---
+        const AudioSys = {
+            ctx: null,
+            bgm: document.getElementById('bgm'),
+            unlocked: false,
+            
+            init() {
+                try {
+                    window.AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                    this.bgm.volume = 0.3;
+                    
+                    // Unlock audio context on first interaction
+                    const unlock = () => {
+                        if (this.unlocked) return;
+                        if (this.ctx.state === 'suspended') this.ctx.resume();
+                        this.bgm.play().catch(e => console.log("Auto-play blocked:", e));
+                        this.unlocked = true;
+                        ['touchstart', 'click', 'keydown'].forEach(evt => 
+                            document.removeEventListener(evt, unlock)
+                        );
+                    };
+                    ['touchstart', 'click', 'keydown'].forEach(evt => 
+                        document.addEventListener(evt, unlock, {passive: false})
+                    );
+                } catch(e) {
+                    console.warn("Audio not supported");
+                }
+            },
+
+            playTone(freq, type, duration, vol = 0.1) {
+                if (!this.ctx || this.ctx.state !== 'running') return;
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                    gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + duration);
+                } catch(e) {}
+            },
+
+            sfx(type) {
+                switch(type) {
+                    case 'click': this.playTone(800, 'triangle', 0.1, 0.05); break;
+                    case 'correct': 
+                        this.playTone(600, 'sine', 0.1, 0.1); 
+                        setTimeout(() => this.playTone(1200, 'sine', 0.3, 0.1), 100);
+                        break;
+                    case 'wrong':
+                        this.playTone(150, 'sawtooth', 0.4, 0.2);
+                        setTimeout(() => this.playTone(100, 'sawtooth', 0.4, 0.2), 200);
+                        break;
+                    case 'tick': this.playTone(1000, 'square', 0.05, 0.02); break;
+                    case 'win':
+                        [400, 600, 800, 1200].forEach((f, i) => setTimeout(() => this.playTone(f, 'sine', 0.5, 0.2), i*150));
+                        break;
+                }
+            }
+        };
+
+        // --- UI & FEEDBACK SYSTEM ---
+        const UI = {
+            toastTimeout: null,
+            
+            showToast(msg, type = 'info') {
+                const el = document.getElementById('toast');
+                const txt = document.getElementById('toast-msg');
+                const icon = document.getElementById('toast-icon');
+                
+                txt.innerText = msg;
+                el.className = `toast show ${type}`;
+                
+                // Icon mapping
+                if(type === 'success') icon.className = 'fas fa-check-circle';
+                else if(type === 'error') icon.className = 'fas fa-times-circle';
+                else if(type === 'warning') icon.className = 'fas fa-exclamation-triangle';
+                else icon.className = 'fas fa-info-circle';
+
+                if (this.toastTimeout) clearTimeout(this.toastTimeout);
+                this.toastTimeout = setTimeout(() => {
+                    el.classList.remove('show');
+                }, 3000);
+            },
+
+            createRipple(event, element) {
+                const rect = element.getBoundingClientRect();
+                const circle = document.createElement("span");
+                const diameter = Math.max(rect.width, rect.height);
+                const radius = diameter / 2;
+
+                // Handle touch vs click coordinates
+                const clientX = event.touches ? event.touches[0].clientX : event.clientX;
+                const clientY = event.touches ? event.touches[0].clientY : event.clientY;
+
+                circle.style.width = circle.style.height = `${diameter}px`;
+                circle.style.left = `${clientX - rect.left - radius}px`;
+                circle.style.top = `${clientY - rect.top - radius}px`;
+                circle.classList.add("ripple");
+
+                const ripple = element.getElementsByClassName("ripple")[0];
+                if (ripple) ripple.remove();
+
+                element.appendChild(circle);
+            },
+            
+            toggleScreen(id) {
+                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                const target = document.getElementById(id);
+                if(target) {
+                    target.classList.add('active');
+                    target.scrollTop = 0;
+                }
+            },
+            
+            toggleOverlay(id, show) {
+                const el = document.getElementById(id);
+                if(show) {
+                    el.style.display = 'flex';
+                    // Force reflow
+                    void el.offsetWidth;
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                    setTimeout(() => {
+                        if(!el.classList.contains('active')) el.style.display = 'none';
+                    }, 300);
+                }
+            }
+        };
+
+        // --- GAME LOGIC ---
+        const Game = {
+            state: {
+                uid: null,
+                name: "Khách",
+                avatar: "🦅",
+                score: 0,
+                qIdx: 0,
+                streak: 0,
+                timer: 20,
+                timerInterval: null,
+                isPaused: false,
+                isBusy: false,
+                riskMode: false,
+                lifelines: { '5050': true, 'freeze': true, 'skip': true },
+                stats: { correct: 0, wrong: 0 }
+            },
+
+            setupListeners() {
+                // Avatar Selection
+                document.querySelectorAll('.av-item').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        document.querySelectorAll('.av-item').forEach(x => x.classList.remove('selected'));
+                        item.classList.add('selected');
+                        this.state.avatar = item.dataset.icon;
+                        AudioSys.sfx('click');
+                        UI.createRipple(e, item);
+                    });
+                });
+
+                // Start Button
+                document.getElementById('btn-start').addEventListener('click', (e) => {
+                    UI.createRipple(e, e.currentTarget);
+                    this.attemptStart();
+                });
+
+                // Admin Button
+                document.getElementById('btn-admin').addEventListener('click', () => {
+                    this.openAdminPanel();
+                });
+                
+                // Close Admin
+                document.getElementById('btn-close-admin').addEventListener('click', () => {
+                    UI.toggleScreen('sc-login');
+                });
+
+                // View Leaderboard from Result
+                document.getElementById('btn-view-lb').addEventListener('click', () => {
+                    this.openAdminPanel(true); // Guest mode
+                });
+                
+                // Replay
+                document.getElementById('btn-replay').addEventListener('click', () => {
+                    location.reload();
+                });
+
+                // Lifelines
+                document.getElementById('life-5050').addEventListener('click', (e) => this.useLifeline('5050', e.currentTarget));
+                document.getElementById('life-freeze').addEventListener('click', (e) => this.useLifeline('freeze', e.currentTarget));
+                document.getElementById('life-skip').addEventListener('click', (e) => this.useLifeline('skip', e.currentTarget));
+                
+                // Risk Button
+                document.getElementById('btn-risk').addEventListener('click', (e) => {
+                    UI.createRipple(e, e.currentTarget);
+                    this.activateRiskMode();
+                });
+
+                // Admin Controls
+                document.getElementById('adm-start').onclick = () => set(ref(db, 'game_status/started'), true);
+                document.getElementById('adm-pause').onclick = () => set(ref(db, 'game_status/paused'), true); // Simple toggle needed for real usage
+                document.getElementById('adm-reset').onclick = () => {
+                    if(confirm("Xóa hết dữ liệu?")) {
+                        remove(ref(db, 'players'));
+                        set(ref(db, 'game_status'), { started: false, paused: false });
+                    }
+                };
+            },
+
+            attemptStart() {
+                const nameInput = document.getElementById('username');
+                const name = nameInput.value.trim();
+                
+                if (!name) {
+                    UI.showToast("Vui lòng nhập tên của bạn!", "warning");
+                    nameInput.focus();
+                    return;
+                }
+
+                // Check server status
+                get(ref(db, 'game_status/started')).then(snap => {
+                    const started = snap.val();
+                    if (!started) {
+                        UI.showToast("Chờ Admin bắt đầu trò chơi...", "info");
+                        // Listen for start
+                        const startListener = onValue(ref(db, 'game_status/started'), (s) => {
+                            if (s.val()) {
+                                this.startGame(name);
+                                // Detach listener by not calling it again? Firebase keeps it.
+                                // In a real app we would unsubscribe.
+                            }
+                        });
+                    } else {
+                        this.startGame(name);
+                    }
+                });
+            },
+
+            startGame(name) {
+                this.state.name = name;
+                this.state.uid = 'u_' + Date.now() + Math.random().toString(36).substr(2, 4);
+                
+                // Init player on Firebase
+                set(ref(db, 'players/' + this.state.uid), {
+                    name: this.state.name,
+                    avatar: this.state.avatar,
+                    score: 0,
+                    status: 'active'
+                });
+
+                UI.toggleScreen('sc-game');
+                this.startCountdown();
+            },
+
+            startCountdown() {
+                UI.toggleOverlay('countdown-overlay', true);
+                let count = 5;
+                const txt = document.getElementById('countdown-text');
+                txt.innerText = count;
+
+                const intv = setInterval(() => {
+                    count--;
+                    txt.innerText = count;
+                    AudioSys.sfx('tick');
+                    if (count <= 0) {
+                        clearInterval(intv);
+                        UI.toggleOverlay('countdown-overlay', false);
+                        this.loadQuestion();
+                    }
+                }, 1000);
+            },
+
+            loadQuestion() {
+                if (this.state.qIdx >= questions.length) {
+                    this.finishGame();
+                    return;
+                }
+
+                const q = questions[this.state.qIdx];
+                this.state.isBusy = false;
+                this.state.isPaused = false; // Reset freeze
+                this.state.riskMode = false;
+                
+                // UI Updates
+                document.body.classList.remove('mode-risk');
+                document.getElementById('risk-trigger').classList.remove('show');
+                document.getElementById('q-curr').innerText = this.state.qIdx + 1;
+                document.getElementById('q-text').innerText = q.q;
+                document.getElementById('timer-orb').style.borderColor = 'transparent';
+                
+                // Show Risk Option if streak > 2
+                if (this.state.streak >= 3) {
+                    document.getElementById('risk-trigger').classList.add('show');
+                }
+
+                // Render Options
+                const grid = document.getElementById('options-area');
+                grid.innerHTML = '';
+                q.o.forEach((optText, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'opt-btn';
+                    btn.innerHTML = `<strong style="margin-right:8px;">${String.fromCharCode(65+idx)}.</strong> ${optText}`;
+                    
+                    // Add Click Event
+                    btn.addEventListener('click', (e) => {
+                        UI.createRipple(e, btn);
+                        this.handleAnswer(idx, q.a, btn);
+                    });
+                    
+                    // Animation delay
+                    btn.style.opacity = '0';
+                    btn.style.animation = `fadeIn 0.3s forwards ${idx * 0.1}s`;
+                    grid.appendChild(btn);
+                });
+
+                // Reset Timer
+                this.state.timer = 20;
+                this.updateTimerVisuals();
+                this.startTimerLoop();
+            },
+
+            startTimerLoop() {
+                if (this.state.timerInterval) clearInterval(this.state.timerInterval);
+                
+                this.state.timerInterval = setInterval(() => {
+                    if (this.state.isPaused) return;
+
+                    this.state.timer--;
+                    this.updateTimerVisuals();
+
+                    if (this.state.timer <= 5) AudioSys.sfx('tick');
+                    
+                    if (this.state.timer <= 0) {
+                        this.handleTimeout();
+                    }
+                }, 1000);
+            },
+
+            updateTimerVisuals() {
+                const val = this.state.timer;
+                const txt = document.getElementById('timer-text');
+                const path = document.getElementById('timer-path');
+                
+                txt.innerText = val;
+                
+                // Calculate stroke offset (170 is approx circumference)
+                const offset = 170 - (170 * val / (this.state.riskMode ? 10 : 20)); // Adjust max time based on mode
+                path.style.strokeDashoffset = offset;
+                
+                if (val <= 5) {
+                    path.style.stroke = 'var(--color-danger)';
+                    txt.style.color = 'var(--color-danger)';
+                } else {
+                    path.style.stroke = 'var(--color-primary)';
+                    txt.style.color = 'var(--color-text-main)';
+                }
+            },
+
+            handleAnswer(selectedIdx, correctIdx, btnEl) {
+                if (this.state.isBusy) return;
+                this.state.isBusy = true;
+                clearInterval(this.state.timerInterval);
+
+                const opts = document.querySelectorAll('.opt-btn');
+                opts.forEach(b => b.classList.add('disabled'));
+
+                if (selectedIdx === correctIdx) {
+                    // CORRECT
+                    btnEl.classList.add('correct');
+                    AudioSys.sfx('correct');
+                    
+                    let points = 100 + (this.state.timer * 5);
+                    if (this.state.riskMode) points *= 2;
+                    
+                    this.state.score += points;
+                    this.state.streak++;
+                    this.state.stats.correct++;
+                    
+                    UI.showToast(`+${points} Điểm!`, "success");
+                    confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
+                } else {
+                    // WRONG
+                    btnEl.classList.add('wrong');
+                    opts[correctIdx].classList.add('correct'); // Show correct answer
+                    AudioSys.sfx('wrong');
+                    
+                    if (this.state.riskMode) {
+                        this.state.score = Math.max(0, this.state.score - 100);
+                        UI.showToast("Rủi ro thất bại! -100", "error");
+                    }
+                    
+                    this.state.streak = 0;
+                    this.state.stats.wrong++;
+                    
+                    // Shake effect
+                    document.getElementById('sc-game').animate([
+                        { transform: 'translate(0,0)' },
+                        { transform: 'translate(-5px,0)' },
+                        { transform: 'translate(5px,0)' },
+                        { transform: 'translate(0,0)' }
+                    ], { duration: 300 });
+                }
+
+                // Update UI Stats
+                document.getElementById('score-val').innerText = this.state.score.toLocaleString();
+                document.getElementById('streak-val').innerText = this.state.streak;
+                
+                // Sync to Firebase
+                update(ref(db, 'players/' + this.state.uid), { 
+                    score: this.state.score 
+                });
+
+                // Next Question Delay
+                setTimeout(() => {
+                    this.state.qIdx++;
+                    this.loadQuestion();
+                }, 2000);
+            },
+
+            handleTimeout() {
+                this.state.isBusy = true;
+                clearInterval(this.state.timerInterval);
+                AudioSys.sfx('wrong');
+                UI.showToast("Hết thời gian!", "error");
+                
+                const q = questions[this.state.qIdx];
+                const opts = document.querySelectorAll('.opt-btn');
+                opts.forEach((b, i) => {
+                    b.classList.add('disabled');
+                    if(i === q.a) b.classList.add('correct');
+                });
+                
+                this.state.streak = 0;
+                this.state.stats.wrong++;
+                document.getElementById('streak-val').innerText = 0;
+                
+                setTimeout(() => {
+                    this.state.qIdx++;
+                    this.loadQuestion();
+                }, 2000);
+            },
+
+            activateRiskMode() {
+                this.state.riskMode = true;
+                this.state.timer = 10; // Reduce time
+                document.body.classList.add('mode-risk');
+                document.getElementById('risk-trigger').classList.remove('show');
+                AudioSys.sfx('click');
+                UI.showToast("Chế độ mạo hiểm: 10s!", "warning");
+                this.updateTimerVisuals();
+            },
+
+            useLifeline(type, btn) {
+                if(this.state.isBusy || !this.state.lifelines[type]) return;
+                
+                this.state.lifelines[type] = false;
+                btn.disabled = true;
+                AudioSys.sfx('click');
+
+                if (type === '5050') {
+                    const q = questions[this.state.qIdx];
+                    const wrongIds = [0,1,2,3].filter(i => i !== q.a);
+                    const removeIds = wrongIds.sort(() => Math.random() - 0.5).slice(0, 2);
+                    const opts = document.querySelectorAll('.opt-btn');
+                    removeIds.forEach(id => {
+                        opts[id].style.opacity = '0';
+                        opts[id].style.pointerEvents = 'none';
+                    });
+                } else if (type === 'freeze') {
+                    this.state.isPaused = true;
+                    document.getElementById('timer-orb').style.borderColor = '#00f';
+                    UI.showToast("Đã đóng băng thời gian!", "info");
+                } else if (type === 'skip') {
+                    this.state.isBusy = true;
+                    clearInterval(this.state.timerInterval);
+                    this.state.qIdx++;
+                    setTimeout(() => this.loadQuestion(), 500);
+                }
+            },
+
+            finishGame() {
+                UI.toggleScreen('sc-result');
+                document.getElementById('final-score').innerText = this.state.score;
+                document.getElementById('stat-correct').innerText = this.state.stats.correct;
+                document.getElementById('stat-wrong').innerText = this.state.stats.wrong;
+                
+                update(ref(db, 'players/' + this.state.uid), {
+                    status: 'finished',
+                    finalScore: this.state.score
+                });
+                
+                AudioSys.sfx('win');
+                confetti({ particleCount: 150, spread: 180, origin: { y: 0.6 } });
+            },
+
+            openAdminPanel(guest = false) {
+                UI.toggleScreen('sc-admin');
+                document.getElementById('admin-controls').style.display = guest ? 'none' : 'grid';
+                
+                // Real-time listener for leaderboard
+                onValue(ref(db, 'players'), (snap) => {
+                    const data = snap.val();
+                    const table = document.getElementById('lb-table');
+                    table.innerHTML = '';
+                    
+                    if(!data) {
+                        table.innerHTML = '<tr><td style="text-align:center; padding:20px;">Chưa có dữ liệu</td></tr>';
+                        return;
+                    }
+
+                    const players = Object.values(data).sort((a,b) => b.score - a.score);
+                    
+                    players.forEach((p, i) => {
+                        const tr = document.createElement('tr');
+                        tr.style.borderBottom = '1px solid #eee';
+                        let rank = `#${i+1}`;
+                        if(i===0) rank = '🥇';
+                        if(i===1) rank = '🥈';
+                        if(i===2) rank = '🥉';
+                        
+                        tr.innerHTML = `
+                            <td style="padding:12px; font-weight:900; font-size:1.2rem;">${rank}</td>
+                            <td style="padding:12px;">
+                                <div style="font-size:1.5rem;">${p.avatar}</div>
+                            </td>
+                            <td style="padding:12px; width:100%;">
+                                <div style="font-weight:700;">${p.name}</div>
+                                <div style="font-size:0.8rem; color:#888;">${p.status === 'finished' ? 'Đã xong' : 'Đang chơi'}</div>
+                            </td>
+                            <td style="padding:12px; font-weight:800; color:var(--color-primary);">${p.score}</td>
+                        `;
+                        table.appendChild(tr);
+                    });
+                });
+            }
+        };
+
+        // --- INIT ---
+        window.addEventListener('DOMContentLoaded', () => {
+            AudioSys.init();
+            Game.setupListeners();
+            console.log("System Ready");
+        });
+        
+        // CSS Animation Injections
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+            @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-20px);} 60% {transform: translateY(-10px);} }
+        `;
+        document.head.appendChild(style);
+
+    </script>
+</body>
+</html>
